@@ -23,7 +23,6 @@ citation:
 
 
 ## Dev Story
-
 My second time completing a game jam was not the second time I attempted making a game. Right before this one, I had run out of time on another game jam and didn't finish. I spent a lot of time fine-tuning basic platforming mechanics, without even finishing a proper game loop. As a result, I decided that for this game, I should plan to implement simple mechanics, so that I can focus on polishing the game as a whole, then adding complexity if I have time. I decided to implement a smaller system from another game, Dicey Dungeon, and use that as the primary mechanics for my game.  The theme of this game jam was "Risk it for the Biscuit". Therefore, for the "Risk it" portion of the theme, I wanted to use a mechanic that leverages chance and randomness. This is what I borrowed from Dicey Dungeon, as I made a similar dice system and a similar objective. Taking inspiration from another game was a good way to limit scope creep and keep my efforts focused. This is a lesson I learned from the previous game, as my fine-tuning was a result of overvaluing game design principles. The "Biscuit" part of the theme comes from the game setting and style. I chose to theme the game as a bakery, and you play as the baker filling orders for customers, hence the three lines. Instead of baking, you roll the dice, and whichever pastries the dice land on, are the orders you are able to fulfill. This integrates the idea of chance and luck in order to hit the pastries needed to fill an order before it runs out.
 
 Coming from a CSE background, I learned to keep my code organized- single-responsibility, low-coupling, high-cohesion, etc. I practiced these ideas in labs, where I had guidance on what to write, but I never really had any practice on knowing how to apply these principles when it is all up to me. I believed that everything that I was writing had to be perfect and follow some type of principle, but I didn't really understand why. So, I spent so much time overanalyzing how I should go about designing the gameplay system to follow good practices.
@@ -60,3 +59,81 @@ Overall, I learned a great amount during this project. Although, I had much more
 - Reuse components
 - Set rigid requirements
 - Don't follow principles blindly
+
+<!-- AI edit
+My second time completing a game jam was not the second time I attempted making a game. The theme for this game jam was "Risk it for the Biscuit." Going into it, I wanted to approach development differently from my previous game jam. In that project, I had spent too much time refining the platforming mechanics before I had even finished implementing the core gameplay loop. As a result, I never finished the game jam.
+
+This time, I made a conscious effort to keep the scope smaller and prioritize getting a working game together first. I decided to build a bakery-themed game centered around a dice mechanic, taking inspiration from Dicey Dungeons. Rather than designing an entirely new gameplay system from scratch, I wanted to adapt an existing concept into something that would fit the theme.
+
+
+
+The game revolved around fulfilling customer orders using dice, with each die representing one of six different pastries. I designed the game around three customer lines, each containing a sequence of orders. The player would roll five dice and use the results to fulfill orders, deciding when to reroll and when to lock in particular dice.
+
+I liked this mechanic because it introduced an element of risk and decision-making without requiring an overly complicated gameplay system. It also gave me a clear foundation to build the rest of the game around.
+
+[ORIGINAL SUGGESTION: Explain why you chose to adapt an existing mechanic rather than create one from scratch.]
+
+I wanted to avoid spending too much time designing and balancing an entirely new system. Using an established dice-based mechanic gave me a starting point, allowing me to spend more time implementing the game and developing its presentation.
+
+Architecture and Implementation
+
+Coming from a computer science background, I naturally gravitated toward thinking about how to structure the game's underlying systems. I wanted to make sure the code was organized, reusable, and maintainable, so I decided to use the Model-View-Controller (MVC) pattern.
+
+The Model was responsible for maintaining the game's data, the View handled its visual representation, and the Controller managed gameplay interactions and logic.
+
+For the Model, I used three queues to represent the three customer lines in the bakery. Each queue stored the orders belonging to that line, with the order at the front being the next one the player needed to fulfill. Although only the front order could be completed, I needed to generate and maintain the orders behind it as well, since players could see upcoming orders and use that information to plan their rolls. Using queues felt like a natural fit because they represented the sequential nature of each customer line.
+
+The Controller served as the intermediary between the Model and View. When a player interacted with the game, the corresponding View component would invoke an event that the Controller listened for. The Controller would then process the interaction, modify the Model's state, and update the View based on the new values.
+
+To accomplish this, my UI components exposed specific public methods that the Controller could call to update their displays. However, I eventually recognized a limitation with this approach. These methods were tailored to the specific data structures used by the game, meaning the UI components needed to understand how the Model's data classes were organized. Although the Controller handled the communication between the two, the View was still coupled to the Model's implementation. This made the approach less reusable and scalable than I had originally intended.
+
+[EXPANDED: SINGLE POINT OF ENTRY ARCHITECTURE]
+
+I also decided to use a single point of entry architecture to handle the initialization of the game's objects and systems. I created a central GameObject called the Initiator, which was responsible for instantiating the necessary components and establishing the references between them.
+
+The Initiator itself did not contain any gameplay logic. Instead, it instantiated the Controller, which was responsible for managing the game's logic. Because the Initiator created the different components, it also held references to them, allowing me to connect their data and functionality after instantiation. For example, I could use it to bind a score value from the Model to the UI text element responsible for displaying it.
+
+While this gave me centralized control over how the different parts of the game were initialized and connected, it also introduced some workflow challenges.
+
+One of the difficulties I encountered was making my UI functionality reusable while maintaining the separation of responsibilities I had originally intended with MVC. I found myself repeatedly writing basic view functions, such as showing and hiding UI elements, for different parts of the interface. More importantly, I began implementing state-related logic directly within View components. This meant that some UI elements were not only responsible for displaying information but also managing aspects of the game's state. At the time, I didn't recognize how much this contradicted the separation of concerns I had initially set out to achieve. It was only when reflecting on the project afterward that I realized I hadn't consistently followed my own architectural principles.
+
+Another difficulty was adjusting to the workflow that came with my single point of entry architecture. Since the Initiator was responsible for creating the game objects at runtime, my main game scene didn't contain a camera or the usual visual setup I was accustomed to working with. I created UI elements in the Prefab Editor, but when it came time to place them into the game, I had to position them through code rather than visually arranging them in the scene. This made it harder to iterate on the UI and see how everything would look together while working in the editor.
+
+In hindsight, I eventually realized that I could have separated the visual elements of the game into their own scene and loaded that scene additively alongside the scene containing the Initiator. This would have allowed me to retain the centralized initialization approach while still using Unity's editor to arrange and adjust visual elements. However, I hadn't learned this workflow at the time, so I continued working with a more cumbersome setup.
+
+[EXPANDED: REFLECTION ON ARCHITECTURE AND SCOPE]
+
+These architectural issues weighed on me throughout development. Coming from a computer science background, I was often concerned with finding the most optimal and maintainable way to structure my code. I spent considerable time thinking about how I could improve the architecture, even when I didn't yet have much of a game to show for it.
+
+Eventually, I had to recognize that a game jam wasn't the right environment to pursue an ideal implementation at the expense of finishing the project. I learned that having a working solution was more valuable than having an optimal one, especially when time was limited.
+
+I also had to make compromises with the game's original design. What I initially envisioned was more than a single-level arcade experience. I had planned for multiple levels, roguelike elements, different modifiers, and a more complex gameplay loop. However, as development progressed, I realized that implementing all of these features would take time away from completing the core experience. I ultimately decided to cut these features and focus on delivering a functional version of the game. While it meant scaling back my original vision, it reinforced the importance of prioritizing a finished experience over an ambitious but incomplete one.
+
+Art and Presentation
+
+For the game's visual assets, I decided to use Aseprite to create pixel art. I designed six different pastries to represent the faces of the dice, giving each one its own appearance and color scheme. I wanted the pastries to be visually distinct so players could recognize the different outcomes without having to rely entirely on reading their names.
+
+[ORIGINAL SUGGESTION: Explain the visual design choices and how they supported gameplay.]
+
+One challenge I encountered was working with pixel art resolution and sprite sizing. I struggled with getting the sprites to appear at the right scale in the game, as well as maintaining consistency between the different assets. I also had difficulty keeping the font and other visual elements consistent with the overall presentation.
+
+[NEEDS YOUR INPUT: Add a specific example of the resolution or sprite-sizing problem you encountered, if you remember one. Also clarify whether the font issue was related to pixel resolution, visual style, or sizing.]
+
+Sound Design
+
+For sound design, I wanted to make the player's actions feel rewarding. One of the sounds I created was a layered coin jingle combined with a chime that increased in pitch. The intention was to make successful combinations feel more satisfying by giving the player an auditory indication of their progress.
+
+[NEEDS YOUR INPUT: Clarify exactly when this sound played and what player action or achievement triggered it.]
+
+Lessons Learned
+
+Looking back, I think this game jam was an improvement over my previous experience. I was more conscious of keeping the scope manageable, and I made a deliberate effort to prioritize getting the core game working before expanding on it. I also learned that there is a difference between knowing good software engineering principles and knowing when to apply them. While maintainability and separation of concerns are important, spending too much time pursuing an ideal architecture can become counterproductive when working under tight deadlines.
+
+However, I still found myself falling into some of the same habits as my previous project. I didn't leave enough time for playtesting, polishing, or creating a proper tutorial. Because I had already spent so much time developing the game, I understood how everything worked and didn't always consider how someone experiencing it for the first time might approach it.
+
+[NEEDS YOUR INPUT: Was there a particular mechanic or interaction that you realized needed more explanation after watching someone else play? Or was the lack of a tutorial and playtesting more of a general lesson?]
+
+Ultimately, this project taught me that finishing a game requires more than getting the underlying systems working. It also means knowing when to compromise, prioritizing the player's experience, and recognizing when additional development time is better spent improving what already exists rather than adding something new. -->
+
+
+
