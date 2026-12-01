@@ -225,15 +225,28 @@
         font-size: $type-size-6;
       }
     }
+
+    @mixin crop-ratio($ratio, $position: center) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: $ratio;
+      object-fit: cover;
+      object-position: $position;
+    }
   
     .detail-gallery__item-teaser {
-      @include breakpoint($small) {
-        max-height: 200px;
-      }
+      @include crop-ratio(1);
+
+      // @include breakpoint($small) {
+      //   max-height: 200px;
+      // }
   
-      @include breakpoint($medium) {
-        max-height: 150px;
-      }
+      // @include breakpoint($medium) {
+      //   max-height: 150px;
+      // }
+
+      
     }
   }
   

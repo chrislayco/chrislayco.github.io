@@ -3,7 +3,7 @@ title: "RoboDog"
 collection: projects
 permalink: /projects/robodog
 excerpt: 'Custom control system for advanced robot dog movement and sensor integration.'
-date: 2025-3-1
+date: 2024-12-20
 
 header:
   overlay_image: /assets/images/robodog/thumbnail.png
