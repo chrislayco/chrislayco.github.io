@@ -1,10 +1,10 @@
 # main links
 main:
-  - title: "About Me"
-    url: /about-me/
-  - title: "Projects"
-    url: /projects/
-  - title: "Contact Me"
-    url: /contact/
+  # - title: "About Me"
+  #   url: /about-me/
+  # - title: "Projects"
+  #   url: /projects/
+  # - title: "Contact Me"
+  #   url: /contact/
   # - title: "Sitemap"
   #   url: /sitemap/
