@@ -2,8 +2,8 @@
 layout: splash
 
 title: "Christoffer Layco"
-tagline: "Game Developer"
-excerpt: "I'm a game dev that makes games."
+tagline: "Software Developer"
+excerpt: "A dev that just likes to make things."
 header:
   overlay_color: $darker-gray
   # overlay_image: /assets/images/splash.jpeg
@@ -11,9 +11,8 @@ header:
   actions:
     - label: "Contact Me"
       url: /contact/
-    # todo: just smooth pan down on click instead
-    # - label: "See My Projects"
-    #   url: /contact/
+    - label: "My Projects"
+      url: /#projects
 
 
 ---
