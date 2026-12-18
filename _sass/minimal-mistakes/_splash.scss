@@ -159,7 +159,7 @@
   
   .splash__hero {
     position: relative;
-    margin-bottom: 2em;
+    margin-bottom: 0em;
     @include clearfix;
     -webkit-animation: $intro-transition;
     animation: $intro-transition;
@@ -168,8 +168,11 @@
   
     &--overlay {
       position: relative;
-      margin-bottom: 2em;
-      padding: 3em 0;
+      margin-bottom: 0em;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 0;
       @include clearfix;
       background-size: cover;
       background-repeat: no-repeat;
